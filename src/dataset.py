@@ -294,10 +294,12 @@ class TUMVIDataset(BaseDataset):
 
         sequences = os.listdir(data_dir)
 
-        # read each sequence
+        # read each sequence; skip files (like preprocessed .p files)
         for sequence in sequences:
+            seq_path = os.path.join(data_dir, sequence)
             print("\nSequence name: " + sequence)
-            if 'room' not in sequence:
+            # only process directory entries that contain 'room'
+            if 'room' not in sequence or not os.path.isdir(seq_path):
                 continue
 
             path_imu, path_gt = set_path(sequence)

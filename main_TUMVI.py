@@ -7,11 +7,23 @@ import src.dataset as ds
 import numpy as np
 
 base_dir = os.path.dirname(os.path.realpath(__file__))
-data_dir = '/path/to/TUM/dataset'
+data_dir = 'data/TUM'
 # test a given network
 # address = os.path.join(base_dir, 'results/TUM/2020_02_18_16_26_33')
 # or test the last trained network
-address = 'last'
+# address should be None to start from scratch, or 'last' to use the most
+# recent run. Previously this was the string 'None' which made the code
+# attempt to open a folder named 'None' and fail.
+
+# res_runs_dir = os.path.join(base_dir, 'results/TUM')
+# if os.path.isdir(res_runs_dir):
+#     runs = [d for d in os.listdir(res_runs_dir)
+#             if os.path.isdir(os.path.join(res_runs_dir, d))]
+#     address = 'last' if runs else None
+# else:
+#     # no results dir yet: start from scratch
+#     address = None
+address = None
 ################################################################################
 # Network parameters
 ################################################################################
@@ -37,19 +49,19 @@ dataset_params = {
     'predata_dir': os.path.join(base_dir, 'data/TUM'),
     # set train, val and test sequence
     'train_seqs': [
-        'dataset-room1_512_16',
-        'dataset-room3_512_16',
-        'dataset-room5_512_16',
+        'dataset-room1',
+        'dataset-room3',
+        'dataset-room5',
         ],
     'val_seqs': [
-        'dataset-room2_512_16',
-        'dataset-room4_512_16',
-        'dataset-room6_512_16',
+        'dataset-room2',
+        'dataset-room4',
+        'dataset-room6',
         ],
     'test_seqs': [
-        'dataset-room2_512_16',
-        'dataset-room4_512_16',
-        'dataset-room6_512_16'
+        'dataset-room2',
+        'dataset-room4',
+        'dataset-room6'
         ],
     # size of trajectory during training
     'N': 32 * 500, # should be integer * 'max_train_freq'

@@ -58,6 +58,10 @@ class LearningBasedProcessing:
         return address, tb_address
 
     def load_weights(self):
+        # Do not raise if weights file is missing; allow training to proceed
+        if not os.path.exists(self.path_weights):
+            cprint(f"No weights found at {self.path_weights}; continuing without loading.", 'yellow')
+            return
         weights = torch.load(self.path_weights)
         self.net.load_state_dict(weights)
         self.net.cuda()
@@ -385,7 +389,14 @@ class GyroLearningBasedProcessing(LearningBasedProcessing):
         for i in range(3):
             axs[i].plot(self.ts, raw_err[:, i], color='red', label=r'raw IMU')
             axs[i].plot(self.ts, net_err[:, i], color='blue', label=r'net IMU')
-            axs[i].set_ylim(-10, 10)
+            # set dynamic y-limits based on data magnitude with sensible caps
+            combined = np.concatenate([raw_err[:, i], net_err[:, i]])
+            max_err = float(np.nanmax(np.abs(combined)))
+            # apply minimum and maximum caps to keep plots readable
+            min_vis = 5.0
+            max_cap = 45.0
+            y_lim = max(min_vis, min(max_err * 1.1, max_cap))
+            axs[i].set_ylim(-y_lim, y_lim)
             axs[i].set_xlim(self.ts[0], self.ts[-1])
         self.savefig(axs, fig, 'orientation_error')
 
