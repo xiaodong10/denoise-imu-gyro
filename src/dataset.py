@@ -23,6 +23,7 @@ class BaseDataset(Dataset):
         # choose between training, validation or test sequences
         train_seqs, self.sequences = self.get_sequences(train_seqs, val_seqs,
             test_seqs)
+        # print(f"Sequences: {self.sequences}")
         # get and compute value for normalizing inputs
         self.mean_u, self.std_u = self.init_normalize_factors(train_seqs)
         self.mode = mode  # train, val or test
@@ -106,8 +107,14 @@ class BaseDataset(Dataset):
 
         path = os.path.join(self.predata_dir, train_seqs[0] + '.p')
         if not os.path.exists(path):
-            print("init_normalize_factors not computed")
-            return 0, 0
+            # If normalization factors haven't been precomputed yet, return
+            # safe default vectors (zeros for mean, ones for std) with the
+            # expected tensor type. IMU input layout is [gx,gy,gz,ax,ay,az]
+            # so use a 6-element vector. Returning tensors avoids callers
+            # accidentally receiving ints (which break .cuda()).
+            print("init_normalize_factors not computed; returning default vectors")
+            import torch as _torch
+            return _torch.zeros(6).float(), _torch.ones(6).float()
 
         print('Start computing normalizing factors ...')
         cprint("Do it only on training sequences, it is vital!", 'yellow')

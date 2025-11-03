@@ -50,6 +50,7 @@ dataset_params = {
     # set train, val and test sequence
     'train_seqs': [
         'dataset-room1',
+        # 'dataset-room2',
         'dataset-room3',
         'dataset-room5',
         ],
@@ -83,7 +84,8 @@ train_params = {
         'min_N': int(np.log2(dataset_params['min_train_freq'])),
         'max_N': int(np.log2(dataset_params['max_train_freq'])),
         'w':  1e6,
-        'target': 'rotation matrix mask',
+        # 'target': 'rotation matrix mask',
+        'target': 'quaternion mask',
         'huber': 0.005,
         'dt': 0.005,
     },

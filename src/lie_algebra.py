@@ -140,6 +140,42 @@ class SO3:
                         pitch.unsqueeze(dim=1),
                         yaw.unsqueeze(dim=1)], dim=1)
         return rpys
+# @classmethod
+# def to_rpy(cls, Rots):
+#     """Convert a rotation matrix (N,3,3) to RPY (N,3) in ZYX convention."""
+
+#     # pitch: numerically stable atan2 form
+#     pitch = torch.atan2(-Rots[:, 2, 0],
+#                         torch.sqrt(Rots[:, 0, 0]**2 + Rots[:, 1, 0]**2))
+
+#     # allocate outputs on same device/dtype
+#     yaw  = torch.empty_like(pitch)
+#     roll = torch.empty_like(pitch)
+
+#     # masks for singularities (use torch.pi to stay on-device)
+#     near_p  = cls.isclose(pitch, torch.pi / 2)
+#     near_n  = cls.isclose(pitch, -torch.pi / 2)
+#     remain  = ~(near_p | near_n)
+
+#     # +pi/2 singular
+#     yaw[near_p]  = 0.0
+#     roll[near_p] = torch.atan2(Rots[near_p, 0, 1], Rots[near_p, 1, 1])
+
+#     # -pi/2 singular
+#     yaw[near_n]  = 0.0
+#     roll[near_n] = -torch.atan2(Rots[near_n, 0, 1], Rots[near_n, 1, 1])
+
+#     # regular cases
+#     mats = Rots[remain]
+#     sec_pitch = 1.0 / pitch[remain].cos()   # = 1 / cos(theta)
+
+#     yaw[remain]  = torch.atan2(mats[:, 1, 0] * sec_pitch,
+#                                mats[:, 0, 0] * sec_pitch)  # atan2(R21, R11)
+#     roll[remain] = torch.atan2(mats[:, 2, 1] * sec_pitch,
+#                                mats[:, 2, 2] * sec_pitch)  # atan2(R32, R33)
+
+#     rpys = torch.stack([roll, pitch, yaw], dim=1)
+#     return rpys
 
     @classmethod
     def from_quaternion(cls, quat, ordering='wxyz'):
