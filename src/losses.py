@@ -110,7 +110,7 @@ class GyroLoss(BaseLoss):
             loss = loss + self.f_huber(rs[:,2])/(2**(k - self.min_N + 1))
         return loss
 
-    def forward_with_quaternion_mask(self, xs, hat_xs):
+    def forward_with_quaternion_mask(self, xs, hat_xs, return_mask=False):
         """Forward errors with quaternion"""
         N = xs.shape[0]
         masks = xs[:, :, 3].unsqueeze(1)
@@ -136,4 +136,6 @@ class GyroLoss(BaseLoss):
                 -1, 3)[:, self.N0:]
             rs = rs[masks[:, self.N0:].squeeze(2) == 1]
             loss = loss + self.f_huber(rs)/(2**(k - self.min_N + 1))
+        if return_mask:
+            return loss, masks
         return loss

@@ -246,11 +246,15 @@ class LearningBasedProcessing:
             us, xs = dataset[i]
             with torch.no_grad():
                 hat_xs = self.net(us.cuda().unsqueeze(0))
-            loss = criterion(xs.cuda().unsqueeze(0), hat_xs)
+            # loss = criterion(xs.cuda().unsqueeze(0), hat_xs)
+             # Compute loss and mask
+            loss, masks = criterion(xs.cuda().unsqueeze(0), hat_xs, return_mask=True)
+       
             mkdir(self.address, seq)
             mondict = {
                 'hat_xs': hat_xs[0].cpu(),
                 'loss': loss.cpu().item(),
+                'mask': masks.cpu().numpy(),  # Save the mask
             }
             pdump(mondict, self.address, seq, 'results.p')
 
