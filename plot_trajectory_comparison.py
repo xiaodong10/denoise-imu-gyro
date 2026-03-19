@@ -193,3 +193,15 @@ def main():
     print("Saved:",os.path.abspath(a.out))
 
 if __name__=='__main__': main()
+
+# mkdir -p PLOTS
+
+# python plot_trajectory_comparison.py \
+#   --imu_p data/TUM/dataset-room6.p \
+#   --gt_p data/TUM/dataset-room6_gt.p \
+#   --results_p results/TUM/TCN_OFF_2026_01_07_17_54_38/dataset-room6/results.p \
+#   --seq_name "Room 6 Trajectory" \
+#   --out "PLOTS/room6_traj_comparison.png"
+
+# TCN_OFF_2026_01_07_17_54_38/dataset-room6/net_rpys.npy \
+# TCN_mark_2025_12_07_21_38_25

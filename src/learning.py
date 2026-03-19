@@ -1,4 +1,3 @@
-
 import torch
 import time
 import matplotlib.pyplot as plt
@@ -362,6 +361,13 @@ class GyroLearningBasedProcessing(LearningBasedProcessing):
         raw_us, net_us)
         imu_rpys = 180/np.pi*SO3.to_rpy(imu_Rots).cpu()
         net_rpys = 180/np.pi*SO3.to_rpy(net_Rots).cpu()
+
+        # Save RPY angles to files for future use
+        np.save(os.path.join(self.address, self.seq, 'imu_rpys.npy'), imu_rpys.numpy())
+        np.save(os.path.join(self.address, self.seq, 'net_rpys.npy'), net_rpys.numpy())
+        # Save ground truth RPY angles to a file for future use
+        np.save(os.path.join(self.address, self.seq, 'gt_rpys.npy'), self.gt['rpys'].numpy())
+
         self.plot_orientation(imu_rpys, net_rpys, N)
         self.plot_orientation_error(imu_Rots, net_Rots, N)
 
@@ -372,11 +378,13 @@ class GyroLearningBasedProcessing(LearningBasedProcessing):
         axs[0].set(ylabel='roll (deg)', title=title)
         axs[1].set(ylabel='pitch (deg)')
         axs[2].set(xlabel='$t$ (min)', ylabel='yaw (deg)')
+        colors = dict(gt="#0F1011", raw="#d55e00", net="#41b547")
+
 
         for i in range(3):
-            axs[i].plot(self.ts, gt[:, i], color='black', label=r'ground truth')
-            axs[i].plot(self.ts, imu_rpys[:, i], color='red', label=r'raw IMU')
-            axs[i].plot(self.ts, net_rpys[:, i], color='blue', label=r'net IMU')
+            axs[i].plot(self.ts, gt[:, i], color=colors['gt'], label=r'Ground truth')
+            axs[i].plot(self.ts, imu_rpys[:, i], color=colors['raw'], label=r'Raw IMU')
+            axs[i].plot(self.ts, net_rpys[:, i], color=colors['net'], label=r'Predicted IMU')
             axs[i].set_xlim(self.ts[0], self.ts[-1])
         self.savefig(axs, fig, 'orientation')
 
@@ -389,10 +397,14 @@ class GyroLearningBasedProcessing(LearningBasedProcessing):
         axs[0].set(ylabel='roll (deg)', title=title)
         axs[1].set(ylabel='pitch (deg)')
         axs[2].set(xlabel='$t$ (min)', ylabel='yaw (deg)')
+        colors = dict(gt="#0F1011", raw="#d55e00", net="#41b547")
 
         for i in range(3):
-            axs[i].plot(self.ts, raw_err[:, i], color='red', label=r'raw IMU')
-            axs[i].plot(self.ts, net_err[:, i], color='blue', label=r'net IMU')
+            axs[i].plot(self.ts, raw_err[:, i], color=colors['raw'], label=r'Raw IMU')
+            axs[i].plot(self.ts, net_err[:, i], color=colors['net'], label=r'Predicted IMU')
+
+            # axs[i].plot(self.ts, raw_err[:, i], color=colors['raw'], label=r'Raw IMU error')
+            # axs[i].plot(self.ts, net_err[:, i], color=colors['net'], label=r'Predicted IMU error')
             # set dynamic y-limits based on data magnitude with sensible caps
             combined = np.concatenate([raw_err[:, i], net_err[:, i]])
             max_err = float(np.nanmax(np.abs(combined)))

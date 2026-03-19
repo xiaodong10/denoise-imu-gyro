@@ -64,12 +64,12 @@ dataset_params = {
         ],
     'val_seqs': [
         'dataset-room2',
-        'dataset-room4',
+        # 'dataset-room4',
         # 'dataset-room6',
         ],
     'test_seqs': [
         # 'dataset-room2',
-        # 'dataset-room4',
+        'dataset-room4',
         'dataset-room6'
         ],
     # size of trajectory during training

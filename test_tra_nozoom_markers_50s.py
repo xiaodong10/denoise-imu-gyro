@@ -423,10 +423,52 @@ def main():
     yaw_mae_pred_rad  = aoe_yaw(q_gt, q_pred,  mask=mask, metric="mae", out_units="rad")
 
     print(f"Yaw RMSE: raw={yaw_rmse_raw_deg:.2f}°, pred={yaw_rmse_pred_deg:.2f}°")
-
     print(f"Yaw RMSE: raw={yaw_rmse_raw_rad:.2f} rad, pred={yaw_rmse_pred_rad:.2f} rad")
     print(f"Yaw MAE: raw={yaw_mae_raw_rad:.2f} rad, pred={yaw_mae_pred_rad:.2f} rad")
 
-
     
 if __name__=='__main__': main()
+
+# command line
+# python test_tra_nozoom_markers_50s.py \
+#       --imu_p data/TUM/dataset-room4.p   \
+#       --gt_p  data/TUM/dataset-room4_gt.p  \
+#       --results_p "$(ls -dt results/TUM/*/dataset-room4 2>/dev/null | head -1)/results.p" \
+#       --seq_name room4  \
+#       --duration_s 50 \
+#       --out traj_room4_nozoom_markers_50111.png
+
+
+
+# python test_tra_nozoom_markers_50s.py \
+#   --imu_p data/TUM/dataset-room4.p \
+#   --gt_p data/TUM/dataset-room4_gt.p \
+#   --results_p results/TUM/Attention_OFF_2026_01_07_22_21_18/dataset-room4/results.p \
+#   --seq_name Room4 \
+#   --duration_s 80 \
+#   --out attentionoff_room4_traj_comparison_80.png
+
+
+# python test_tra_nozoom_markers_50s.py \
+#   --imu_p data/TUM/dataset-room4.p \
+#   --gt_p data/TUM/dataset-room4_gt.p \
+#   --results_p results/TUM/TCN_OFF_2026_01_07_17_41_16/dataset-room4/results.p \
+#   --seq_name Room4 \
+#   --duration_s 40 \
+#   --out TCNoff_room4_traj_comparison_40.png
+
+# python test_tra_nozoom_markers_50s.py \
+#   --imu_p data/TUM/dataset-room4.p \
+#   --gt_p data/TUM/dataset-room4_gt.p \
+#   --results_p results/TUM/2025_11_04_14_39_10/dataset-room4/results.p \
+#   --seq_name Room4 \
+#   --duration_s 40 \
+#   --out GYRO_room4_traj_comparison_40.png
+
+
+
+# results/TUM/Attention_OFF_2026_01_07_19_13_48
+# results/TUM/Attention_OFF_2026_01_07_22_21_18 #used
+# results/TUM/TCN_OFF_2026_01_07_17_41_16
+# results/TUM/2025_11_04_14_39_10 # gyro-net
+# results/TUM/2025_11_05_23_59_22# gyro-net
